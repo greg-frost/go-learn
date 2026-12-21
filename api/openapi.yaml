@@ -2,4 +2,16 @@ openapi: "3.0.0"
 info:
   title: API магазина
   version: "1.0"
-paths: {}
+paths:
+  /products:
+    description: Каталог товаров
+    get:
+      summary: Поиск товаров
+      description: |
+        Поиск товаров в каталоге используя
+        параметр поискового запроса
+      responses:
+        "200":
+          description: |
+            Товары, удовлетворяющие
+            параметру поискового запроса
