@@ -10,6 +10,15 @@ paths:
       description: |
         Поиск товаров в каталоге используя
         параметр поискового запроса
+      parameters:
+        - name: search-query
+          description: |
+            Название, идентификатор или
+            частичное описание товара
+          in: query
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: |
