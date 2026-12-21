@@ -24,6 +24,23 @@ paths:
           description: |
             Товары, удовлетворяющие
             параметру поискового запроса
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - reference
+                  - name
+                  - price
+                properties:
+                  reference:
+                    type: string
+                  name:
+                    type: string
+                  price:
+                    type: number
+                  description:
+                    type: string
     post:
       summary: Добавление товара
       description: |
