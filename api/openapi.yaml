@@ -103,5 +103,8 @@ paths:
                     example: MANPUB
       responses:
         "200":
-          description: |
-            Товар, добавленный в каталог
+          description: Товар, добавленный в каталог
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/product"
