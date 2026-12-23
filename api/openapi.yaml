@@ -2,6 +2,45 @@ openapi: "3.0.0"
 info:
   title: API магазина
   version: "1.0"
+components:
+  schemas:
+    product:
+      type: object
+      description: Товар
+      required:
+        - reference
+        - name
+        - price
+        - supplier
+      properties:
+        reference:
+          type: string
+          description: Уникальный ID товара
+          example: ISBN-9781617295102
+        name:
+          type: string
+          example: Проектирование веб-API
+        price:
+          type: number
+          description: Цена в рублях
+          example: 1044.99
+        description:
+          type: string
+          example: Книга о проектировании API
+        supplier:
+          type: object
+          description: Поставщик товара
+          required:
+            - reference
+            - name
+          properties:
+            reference:
+              type: string
+              description: Уникальный ID поставщика
+              example: MANPUB
+            name:
+              type: string
+              example: Издательство Мэннинг
 paths:
   /products:
     description: Каталог товаров
@@ -30,41 +69,7 @@ paths:
                 type: array
                 description: Массив товаров
                 items:
-                  type: object
-                  description: Товар
-                  required:
-                    - reference
-                    - name
-                    - price
-                    - supplier
-                  properties:
-                    reference:
-                      type: string
-                      description: Уникальный ID товара
-                      example: ISBN-9781617295102
-                    name:
-                      type: string
-                      example: Проектирование веб-API
-                    price:
-                      type: number
-                      example: 1044.99
-                    description:
-                      type: string
-                      example: Книга о проектировании API
-                    supplier:
-                      type: object
-                      description: Поставщик товара
-                      required:
-                        - reference
-                        - name
-                      properties:
-                        reference:
-                          type: string
-                          description: Уникальный ID поставщика
-                          example: MANPUB
-                        name:
-                          type: string
-                          example: Издательство Мэннинг
+                  $ref: "#/components/schemas/product"
     post:
       summary: Добавление товара
       description: |
@@ -87,13 +92,15 @@ paths:
                     example: Проектирование веб-API
                   price:
                     type: number
+                    description: Цена в рублях
                     example: 1044.99
                   description:
                     type: string
                     example: Книга о проектировании API
                   supplierReference:
                     type: string
-                    example: Издательство Мэннинг
+                    description: Уникальный ID поставщика
+                    example: MANPUB
       responses:
         "200":
           description: |
