@@ -108,3 +108,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/product"
+  /products/{productId}:
+    description: Товар
+    delete:
+      summary: Удаление товара
+      description: |
+        Удаление товара из каталога
+        по переданному ID
+      parameters:
+        - name: productId
+          description: ID товара
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Успешное удаление товара
