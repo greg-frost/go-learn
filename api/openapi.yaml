@@ -70,6 +70,30 @@ paths:
       description: |
         Добавление товара, описанного в
         информационном параметре, в каталог
+      requestBody:
+        description: Информация о товаре
+        content:
+            application/json:
+              schema:
+                type: object
+                description: Товар
+                required:
+                  - name
+                  - price
+                  - supplierReference
+                properties:
+                  name:
+                    type: string
+                    example: Проектирование веб-API
+                  price:
+                    type: number
+                    example: 1044.99
+                  description:
+                    type: string
+                    example: Книга о проектировании API
+                  supplierReference:
+                    type: string
+                    example: Издательство Мэннинг
       responses:
         "200":
           description: |
