@@ -41,6 +41,14 @@ components:
             name:
               type: string
               example: Издательство Мэннинг
+  parameters:
+    productId:
+      name: productId
+      description: ID товара
+      in: path
+      required: true
+      schema:
+        type: string
 paths:
   /products:
     description: Каталог товаров
@@ -110,18 +118,55 @@ paths:
                 $ref: "#/components/schemas/product"
   /products/{productId}:
     description: Товар
+    get:
+      summary: Получение товара
+      description: |
+        Поиск товара в каталоге
+        по переданному ID
+      parameters:
+        - $ref: "#/components/parameters/productId"
+      responses:
+        "200":
+          description: Найденный товар
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/product"
+    put:
+      summary: Полное изменение товара
+      description: |
+        Полная замена товара на новый,
+        переданный в теле запроса
+      parameters:
+        - $ref: "#/components/parameters/productId"
+      responses:
+        "200":
+          description: Измененный товар
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/product"
+    patch:
+      summary: Частичное изменение товара
+      description: |
+        Частичная замена данных товара на новые,
+        переданные в теле запроса
+      parameters:
+        - $ref: "#/components/parameters/productId"
+      responses:
+        "200":
+          description: Измененный товар
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/product"
     delete:
       summary: Удаление товара
       description: |
         Удаление товара из каталога
         по переданному ID
       parameters:
-        - name: productId
-          description: ID товара
-          in: path
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/productId"
       responses:
         "200":
           description: Успешное удаление товара
