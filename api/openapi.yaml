@@ -117,14 +117,14 @@ paths:
               schema:
                 $ref: "#/components/schemas/product"
   /products/{productId}:
-    description: Товар
+    description: Конкретный товар
+    parameters:
+      - $ref: "#/components/parameters/productId"
     get:
       summary: Получение товара
       description: |
         Поиск товара в каталоге
         по переданному ID
-      parameters:
-        - $ref: "#/components/parameters/productId"
       responses:
         "200":
           description: Найденный товар
@@ -135,10 +135,9 @@ paths:
     put:
       summary: Полное изменение товара
       description: |
-        Полная замена товара на новый,
+        Полная замена товара,
+        переданного по ID, на новый,
         переданный в теле запроса
-      parameters:
-        - $ref: "#/components/parameters/productId"
       responses:
         "200":
           description: Измененный товар
@@ -149,10 +148,9 @@ paths:
     patch:
       summary: Частичное изменение товара
       description: |
-        Частичная замена данных товара на новые,
+        Частичная замена данных товара,
+        переданного по ID, на новые,
         переданные в теле запроса
-      parameters:
-        - $ref: "#/components/parameters/productId"
       responses:
         "200":
           description: Измененный товар
@@ -165,8 +163,6 @@ paths:
       description: |
         Удаление товара из каталога
         по переданному ID
-      parameters:
-        - $ref: "#/components/parameters/productId"
       responses:
         "200":
           description: Успешное удаление товара
