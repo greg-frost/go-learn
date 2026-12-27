@@ -41,6 +41,28 @@ components:
             name:
               type: string
               example: Издательство Мэннинг
+    createProduct:
+      type: object
+      description: Добавляемый товар
+      required:
+        - name
+        - price
+        - supplierReference
+      properties:
+        name:
+          type: string
+          example: Проектирование веб-API
+        price:
+          type: number
+          description: Цена в рублях
+          example: 1044.99
+        description:
+          type: string
+          example: Книга о проектировании API
+        supplierReference:
+          type: string
+          description: Уникальный ID поставщика
+          example: MANPUB
   parameters:
     productId:
       name: productId
@@ -88,27 +110,7 @@ paths:
         content:
             application/json:
               schema:
-                type: object
-                description: Товар
-                required:
-                  - name
-                  - price
-                  - supplierReference
-                properties:
-                  name:
-                    type: string
-                    example: Проектирование веб-API
-                  price:
-                    type: number
-                    description: Цена в рублях
-                    example: 1044.99
-                  description:
-                    type: string
-                    example: Книга о проектировании API
-                  supplierReference:
-                    type: string
-                    description: Уникальный ID поставщика
-                    example: MANPUB
+                $ref: "#/components/schemas/createProduct"
       responses:
         "200":
           description: Товар, добавленный в каталог
