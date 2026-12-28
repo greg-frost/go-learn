@@ -140,6 +140,12 @@ paths:
         Полная замена товара,
         переданного по ID, на новый,
         переданный в теле запроса
+      requestBody:
+        description: Информация о товаре
+        content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/createProduct"
       responses:
         "200":
           description: Измененный товар
