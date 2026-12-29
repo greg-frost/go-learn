@@ -177,6 +177,12 @@ paths:
         Частичная замена данных товара,
         переданного по ID, на новые,
         переданные в теле запроса
+      requestBody:
+        description: Информация о товаре
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/updateProduct"
       responses:
         "200":
           description: Измененный товар
