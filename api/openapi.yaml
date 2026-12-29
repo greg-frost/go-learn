@@ -63,6 +63,24 @@ components:
           type: string
           description: Уникальный ID поставщика
           example: MANPUB
+    updateProduct:
+      type: object
+      description: Изменяемый товар
+      properties:
+        name:
+          type: string
+          example: Проектирование веб-API
+        price:
+          type: number
+          description: Цена в рублях
+          example: 1044.99
+        description:
+          type: string
+          example: Книга о проектировании API
+        supplierReference:
+          type: string
+          description: Уникальный ID поставщика
+          example: MANPUB      
   parameters:
     productId:
       name: productId
