@@ -80,7 +80,23 @@ components:
         supplierReference:
           type: string
           description: Уникальный ID поставщика
-          example: MANPUB      
+          example: MANPUB
+    error:
+      type: object
+      description: Ошибка
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Символьный код
+        message:
+          type: string
+          description: Пользовательское сообщение
+        source:
+          type: string
+          description: Источник ошибки
   parameters:
     productId:
       name: productId
