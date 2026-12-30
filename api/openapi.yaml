@@ -205,6 +205,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/product"
+        "400":
+          description: Неверный запрос
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+        "404":
+          description: Товар не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
     patch:
       summary: Частичное изменение товара
       description: |
