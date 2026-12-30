@@ -134,8 +134,8 @@ paths:
                 description: Массив товаров
                 items:
                   $ref: "#/components/schemas/product"
-        "404":
-          description: Товар не найден
+        "400":
+          description: Неверный запрос
           content:
             application/json:
               schema:
@@ -158,6 +158,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/product"
+        "400":
+          description: Неверный запрос
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
   /products/{productId}:
     description: Конкретный товар
     parameters:
