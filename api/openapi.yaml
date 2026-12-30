@@ -134,6 +134,12 @@ paths:
                 description: Массив товаров
                 items:
                   $ref: "#/components/schemas/product"
+        "404":
+          description: Товар не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
     post:
       summary: Добавление товара
       description: |
