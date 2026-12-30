@@ -51,36 +51,24 @@ components:
       properties:
         name:
           type: string
-          example: Проектирование веб-API
         price:
           type: number
-          description: Цена в рублях
-          example: 1044.99
         description:
           type: string
-          example: Книга о проектировании API
         supplierReference:
           type: string
-          description: Уникальный ID поставщика
-          example: MANPUB
     updateProduct:
       type: object
       description: Изменяемый товар
       properties:
         name:
           type: string
-          example: Проектирование веб-API
         price:
           type: number
-          description: Цена в рублях
-          example: 1044.99
         description:
           type: string
-          example: Книга о проектировании API
         supplierReference:
           type: string
-          description: Уникальный ID поставщика
-          example: MANPUB
     error:
       type: object
       description: Ошибка
@@ -236,6 +224,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/product"
+        "400":
+          description: Неверный запрос
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+        "404":
+          description: Товар не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/error"
     delete:
       summary: Удаление товара
       description: |
